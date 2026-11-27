@@ -7,7 +7,7 @@ function Hakkinda() {
   const { currentUser } = useSelector(state => state.user)
   const dispatch = useDispatch()
 
-  const textId = '66ed9f1b0038c1d953dcab66'
+  const textId = '6b09f584e44e97c9431148b6'
   useEffect(() => {
     if (textId) {
       dispatch(fetchTextById(textId));

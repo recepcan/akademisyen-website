@@ -5,11 +5,11 @@ import { initializeApp } from "firebase/app";
 
 const firebaseConfig = {
     apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
-    authDomain: "yunus-altundag-website.firebaseapp.com",
-    projectId: "yunus-altundag-website",
-    storageBucket: "yunus-altundag-website.appspot.com",
-    messagingSenderId: "602138454756",
-    appId: "1:602138454756:web:6ac0f39ef347ae27c51af1"
+     authDomain: "rehberlikpskdan.firebaseapp.com",
+  projectId: "rehberlikpskdan",
+  storageBucket: "rehberlikpskdan.firebasestorage.app",
+  messagingSenderId: "234277456982",
+  appId: "1:234277456982:web:786483a7907a732e017ff7"
   };
   
   // Initialize Firebase

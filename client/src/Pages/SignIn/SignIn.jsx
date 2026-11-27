@@ -70,6 +70,39 @@ function SignIn() {
                </h2>
                <Oauth />
 
+                <form onSubmit={handleSubmit} className='flex  flex-col h-full   md:justify-evenly
+               w-full md:w-2/3 gap-5  shadow-gray-400 p-5 rounded-lg  ' >
+    <div className='space-y-3'>
+
+                      <div className='text-sm font-bold'>
+                          your email
+                          <input id='email' onChange={handleChange} 
+                          className='p-3 bg-transparent  border-2 rounded-lg  outline-none w-full'
+                           type="email" 
+                           placeholder='email' />
+                      </div>
+
+                      <div 
+                      className='text-sm font-bold'>
+                          your password
+                          <input 
+                          id='password' 
+                          onChange={handleChange} 
+                          className='p-3  border-2 bg-transparent rounded-lg  outline-none w-full'
+                           type="password" 
+                           placeholder='password' />
+                      </div>
+                  </div>
+                  <button 
+                  type='submit' 
+                  disabled={loading} 
+                  className='bg-gradient-to-br hover:bg-gradient-to-tr font-bold
+                   from-green-300 via-teal-500 to-green-900 w-full p-5 rounded-lg  text-white hover:bg-sky-500 transition-all'>
+                      {loading ? '...' : 'SignIn '}
+                  </button>
+
+                   <Link to='/forgot-password' className='text-blue-600 text-sm'>Forgot Password</Link>
+ </form>
           </div>
 
       </div>
