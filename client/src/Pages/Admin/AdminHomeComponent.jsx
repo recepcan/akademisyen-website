@@ -8,7 +8,7 @@ function AdminHomeComponent() {
   const [text, setText] = useState(null);
 
 
-  const textIds = ['66f08302dfdee82f39a051b7', '66f1694c41f7db638012b023'];
+  const textIds = ['6b0b532f7380ca19a3b71f1a', '6b0b53ca7380ca19a3b71f1b'];
 const [texts, setTexts] = useState([]);
 
 useEffect(() => {

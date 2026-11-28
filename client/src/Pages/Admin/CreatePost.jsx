@@ -1,67 +1,20 @@
 import React, { useState } from 'react'
 import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
-import {FileInput,Button} from 'flowbite-react'
-import {
-  getDownloadURL,
-  getStorage,
-  ref,
-  uploadBytesResumable,
-} from 'firebase/storage';
-import { app } from '../../firebase.js';
-import { CircularProgressbar } from 'react-circular-progressbar';
-import 'react-circular-progressbar/dist/styles.css';
+import {Button} from 'flowbite-react'
 import { Outlet, useNavigate } from 'react-router-dom';
 import { toast, ToastContainer } from 'react-toastify';
+import ImageUploader from '../../Components/imageUploader';
 
 
 
 
 function CreatePost() {
-    const [file, setFile] = useState(null);
-  const [imageUploadProgress, setImageUploadProgress] = useState(null);
 //   const [imageUploadError, setImageUploadError] = useState(null);
   const [formData, setFormData] = useState({});
 //   const [publishError, setPublishError] = useState(null);
 
   const navigate = useNavigate();
-  const handleUpdloadImage = async () => {
-    try {
-      if (!file) {
-        toast.error('Please select an image');
-        return;
-      }
-     
-      const storage = getStorage(app);
-      const fileName = new Date().getTime() + '-' + file.name;
-      const storageRef = ref(storage, fileName);
-      const uploadTask = uploadBytesResumable(storageRef, file);
-      uploadTask.on(
-        'state_changed',
-        (snapshot) => {
-          const progress =
-            (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
-          setImageUploadProgress(progress.toFixed(0));
-        },
-        
-        (error) => {
-          toast.error('Image upload failed',error);
-          setImageUploadProgress(null);
-        },
-        () => {
-          getDownloadURL(uploadTask.snapshot.ref).then((downloadURL) => {
-            setImageUploadProgress(null);
-           
-            setFormData({ ...formData, image: downloadURL });
-          });
-        }
-      );
-    } catch (error) {
-      toast.error(error);
-      setImageUploadProgress(null);
-    
-    }
-  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -111,39 +64,12 @@ function CreatePost() {
                   required 
                   id='title' 
                 className='flex-1 p-2 dark:bg-gray-900 border border-black dark:border-white rounded-lg  font-bold outline-1' />
-                <div className='flex gap-4 items-center justify-between border-4 border-teal-500 border-dotted p-3'>
-          <FileInput
-            type='file'
-            accept='image/*'
-            onChange={(e) => setFile(e.target.files[0])}
-          />
-          <Button
-            type='button'
-            gradientDuoTone='purpleToBlue'
-            size='sm'
-            outline
-            onClick={handleUpdloadImage}
-            disabled={imageUploadProgress}
-          >
-            {imageUploadProgress ? (
-              <div className='w-16 h-16'>
-                <CircularProgressbar
-                  value={imageUploadProgress}
-                  text={`${imageUploadProgress || 0}%`}
+
+                <ImageUploader
+                  value={formData.image}
+                  onUpload={(url) => setFormData((prev) => ({ ...prev, image: url }))}
+                  folder='posts'
                 />
-              </div>
-                        ):("upload")
-                    }</Button>
-            
-                
-                    </div>
-                    {
-                        formData.image && (
-                            <div className='w-full  flex items-center justify-center bg-sky-200'>
-                            <img src={formData.image} alt='upload' className='w-full h-72 object-contain'/>
-                      
-                            </div>  )
-                    }
 
                    
                     <textarea 

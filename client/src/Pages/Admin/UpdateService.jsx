@@ -2,27 +2,16 @@ import React, { useEffect, useState } from 'react'
 import {useSelector} from 'react-redux'
 import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
-import {
-  getDownloadURL,
-  getStorage,
-  ref,
-  uploadBytesResumable,
-} from 'firebase/storage';
-import { app } from '../../firebase.js';
-import { CircularProgressbar } from 'react-circular-progressbar';
-import 'react-circular-progressbar/dist/styles.css';
 import { useNavigate ,useParams} from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { fetchServices } from '../../redux/servicesSlice.js';
+import ImageUploader from '../../Components/imageUploader';
 
 function UpdateService() {
   const {serviceId}=useParams()
   const navigate = useNavigate();
-    const [file, setFile] = useState(null);
-  const [imageUploadProgress, setImageUploadProgress] = useState(null);
-//   const [imageUploadError, setImageUploadError] = useState(null);
-  const [formData, setFormData] = useState({});
 //   const [publishError, setPublishError] = useState(null);
+  const [formData, setFormData] = useState({});
 const {currentUser}=useSelector(state=>state.user)
 const {data,error,loading}=useSelector(state=>state.services)
 
@@ -72,47 +61,6 @@ useEffect(() => {
   }, [serviceId]);
 
 
-
-
-
-  const handleUpdloadImage = async () => {
-    try {
-      if (!file) {
-        toast.error('Please select an image');
-        return;
-      }
-     
-      const storage = getStorage(app);
-      const fileName = new Date().getTime() + '-' + file.name;
-      const storageRef = ref(storage, fileName);
-      const uploadTask = uploadBytesResumable(storageRef, file);
-      uploadTask.on(
-        'state_changed',
-        (snapshot) => {
-          const progress =
-            (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
-          setImageUploadProgress(progress.toFixed(0));
-        },
-        (error) => {
-          toast.error('Image upload failed',error.message);
-          setImageUploadProgress(null);
-        },
-        () => {
-          getDownloadURL(uploadTask.snapshot.ref).then((downloadURL) => {
-            setImageUploadProgress(null);
-           
-            setFormData({ ...formData, image: downloadURL });
-          });
-        }
-      );
-    } catch (error) {
-      toast.error('Image upload failed');
-      setImageUploadProgress(null);
-     toast.error(error);
-    }
-  };
-
-
   
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -155,37 +103,13 @@ useEffect(() => {
                   required 
                   id='title'
                    className='flex-1 p-2  rounded-lg  font-bold outline-1 dark:border dark:border-white  dark:bg-gray-900 dark:text-white ' />
-                <div 
-                className='border-4 gap-4 flex md:flex-row flex-col justify-between items-center
-                 border-teal-500 border-dotted p-3 '>
-                    <input  
-                    onChange={(e)=>setFile(e.target.files[0])} 
-                    type="file" accept='image/*' 
-                    className='bg-gradient-to-tr p-1 rounded-lg text-white font-bold dark:border dark:border-white
-                    bg-gradient from-pink-600 via-purple-500 to-blue-500' />
-                    <button
-                     type='button' 
-                     onClick={handleUpdloadImage} 
-                     disabled={imageUploadProgress} 
-                     className='bg-gradient-to-tr p-2 rounded-lg text-white font-bold 
-                     bg-gradient from-pink-600 via-purple-500 to-blue-500'> {
-                        imageUploadProgress? (
-                            <div className='w-16 h-16'> 
-                            <CircularProgressbar value={imageUploadProgress} text={`${imageUploadProgress || 0}%`}/>
-                            </div>
-                        ):("upload")
-                    }</button>
-            
-                
-                    </div>
-                    {
-                        formData.image && (
-                            <div className='w-full h-80 flex items-center justify-center bg-sky-100'>
-                            <img src={formData.image} alt='upload' 
-                            className='w-full h-52 lg:h-72 object-cover'/>
-                      
-                            </div>  )
-                    }
+
+                <ImageUploader
+                  value={formData.image}
+                  onUpload={(url) => setFormData((prev) => ({ ...prev, image: url }))}
+                  previewClass='w-full h-52 lg:h-72 object-cover'
+                />
+
                 <ReactQuill value={formData.content}
                  theme='snow' 
                  placeholder='write on the line' 

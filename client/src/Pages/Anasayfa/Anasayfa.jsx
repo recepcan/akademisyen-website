@@ -20,7 +20,7 @@ function Anasayfa() {
   const [text, setText] = useState(null);
   
 
-  const textId = '66f1694c41f7db638012b023'
+  const textId = '6b0b532f7380ca19a3b71f1a'
   useEffect(() => {
     const fetchText = async () => {
       try {

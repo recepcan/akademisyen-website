@@ -11,7 +11,7 @@ function ProfilCard() {
   const [text, setText] = useState(null);
   
 
-  const textId = '66f08302dfdee82f39a051b7'
+  const textId = '6b0b53ca7380ca19a3b71f1b'
   useEffect(() => {
     const fetchText = async () => {
       try {

@@ -8,7 +8,7 @@ function AdminContactComponent() {
     const [text, setText] = useState(null);
 
 
-    const textId = '66f04e20c1fabe4fdd011488'
+    const textId = '6b0b50fe7380ca19a3b71f19'
     useEffect(() => {
         const fetchText = async () => {
             try {
