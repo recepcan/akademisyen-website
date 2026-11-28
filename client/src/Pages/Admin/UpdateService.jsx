@@ -5,7 +5,7 @@ import 'react-quill/dist/quill.snow.css';
 import { useNavigate ,useParams} from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { fetchServices } from '../../redux/servicesSlice.js';
-import ImageUploader from '../../Components/imageUploader';
+import ImageUploader from '../../Components/ImageUploader';
 
 function UpdateService() {
   const {serviceId}=useParams()

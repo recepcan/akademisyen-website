@@ -4,7 +4,7 @@ import 'react-quill/dist/quill.snow.css';
 import {Button} from 'flowbite-react'
 import { Outlet, useNavigate } from 'react-router-dom';
 import { toast, ToastContainer } from 'react-toastify';
-import ImageUploader from '../../Components/imageUploader';
+import ImageUploader from '../../Components/ImageUploader';
 
 
 

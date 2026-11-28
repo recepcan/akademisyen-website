@@ -4,7 +4,7 @@ import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
 import { useNavigate, useParams } from 'react-router-dom';
 import { toast } from 'react-toastify';
-import ImageUploader from '../../Components/imageUploader';
+import ImageUploader from '../../Components/ImageUploader';
 
 function UpdatePost() {
   const { postId } = useParams();

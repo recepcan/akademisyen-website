@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Button } from 'flowbite-react';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
-import ImageUploader from '../../components/ImageUploader.jsx';
+import ImageUploader from '../../Components/ImageUploader';
 
 function AddImage() {
   const [formData, setFormData] = useState({ title: '', image: '', category: '3/4' });

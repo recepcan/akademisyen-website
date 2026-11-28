@@ -3,7 +3,7 @@ import ReactQuill from 'react-quill'
 import { useSelector } from 'react-redux';
 import { useNavigate, useParams } from 'react-router-dom';
 import { toast } from 'react-toastify';
-import ImageUploader from '../../Components/imageUploader';
+import ImageUploader from '../../Components/ImageUploader';
 
 function CreateText() {
   const userId = useParams()
