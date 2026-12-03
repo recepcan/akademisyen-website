@@ -1,15 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { fetchImages } from '../../redux/galeriSlice';
 import Loading from '../../Components/Loading';
-import { toast } from 'react-toastify';
 import ImageSlider from '../../Components/ImageSlider';
 
 function Galeri() {
-  const { currentUser } = useSelector((state) => state.user);
-  const [showModal, setShowModal] = useState(false);
-  const [imageToDelete, setImageToDelete] = useState(null);
-
   const dispatch = useDispatch();
   const { data, loading, error } = useSelector((state) => state.images);
 
@@ -21,90 +16,118 @@ function Galeri() {
     return <Loading />;
   }
 
-  if (error) {
-    toast.error(error);
-    return <div>Error: {error}</div>;
-  }
-
-  if (data.length === 0) {
-    return <div>No images available</div>;
-  }
-
-  // "16/9" ve "3/4" kategorilerine göre görüntüleri filtreleyin
-  const category16_9 = data.images.filter((image) => image.category === '16/9');
-  const category3_4 = data.images.filter((image) => image.category === '3/4');
+  const images = data?.images || [];
 
   return (
-    <div className='min-h-screen flex flex-col p-5 space-y-5'>
+    <main className="min-h-screen w-full bg-[#f7f8f6] text-slate-800 transition-colors duration-300 dark:bg-[#030620] dark:text-slate-100">
 
-<div className='w-full rounded-xl'>
+      {/* SAYFA BAŞLIĞI */}
+      <section className="relative overflow-hidden bg-[#102b3f] px-5 py-20 text-white">
+        <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-teal-400/10 blur-3xl" />
+        <div className="absolute -bottom-24 -left-20 h-72 w-72 rounded-full bg-teal-400/10 blur-3xl" />
 
-<ImageSlider images={data.images} />
+        <div className="relative mx-auto max-w-6xl text-center">
+          <span className="mb-4 inline-block rounded-full border border-teal-300/30 bg-teal-300/10 px-4 py-2 text-sm font-medium text-teal-200">
+            Anılardan kareler
+          </span>
 
-</div>
+          <h1 className="mb-5 text-4xl font-extrabold tracking-tight sm:text-5xl">
+            Galeri
+          </h1>
 
-<div className='w-full grid grid-cols-2  sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-7 flex-wrap items-center justify-items-center  gap-5 '>
-{
-  data?.images.map((image,index)=>(
-<div key={index}
- className=' max-sm:w-full sm:h-[300px] overflow-hidden '>
-<img 
-loading='lazy'
-src={image.image} 
-alt=""
- className='w-[200px] object-cover max-sm:w-full h-[300px] rounded-xl '/>
-</div>
-  ))
-}
-</div>
+          <p className="mx-auto max-w-2xl text-base leading-7 text-gray-300 sm:text-lg">
+            Çalışmalarımızdan, etkinliklerimizden ve gelişim yolculuğumuzdan
+            farklı anları keşfedebilirsiniz.
+          </p>
 
+          <div className="mx-auto mt-7 h-1 w-20 rounded-full bg-teal-400" />
+        </div>
+      </section>
 
-    </div>
+      {/* GALERİ İÇERİĞİ */}
+      <section className="mx-auto w-full max-w-7xl px-5 py-14 transition-colors duration-300 sm:px-8">
+
+        {error ? (
+          <div className="rounded-xl border border-red-200 bg-red-50 p-6 text-center text-red-600 dark:border-red-500/20 dark:bg-red-500/10 dark:text-red-400">
+            Görseller yüklenirken bir hata oluştu: {error}
+          </div>
+        ) : images.length === 0 ? (
+          <div className="rounded-2xl border border-gray-200 bg-white px-5 py-14 text-center shadow-sm dark:border-white/10 dark:bg-[#101a35]">
+            <h2 className="text-xl font-semibold text-[#102b3f] dark:text-white">
+              Henüz galeri görseli bulunmuyor.
+            </h2>
+
+            <p className="mt-2 text-gray-500 dark:text-slate-400">
+              Yeni görseller eklendiğinde burada görüntülenecektir.
+            </p>
+          </div>
+        ) : (
+          <>
+            {/* ÖNE ÇIKAN GÖRSELLER */}
+            <div className="mb-16">
+              <div className="mb-7">
+                <span className="text-sm font-semibold uppercase tracking-wider text-teal-700 dark:text-teal-400">
+                  Görsel arşivimiz
+                </span>
+
+                <h2 className="mt-2 text-2xl font-bold text-[#102b3f] dark:text-white sm:text-3xl">
+                  Öne Çıkan Kareler
+                </h2>
+
+                <p className="mt-3 leading-7 text-gray-600 dark:text-slate-400">
+                  Galerimizdeki görselleri kaydırarak inceleyebilirsiniz.
+                </p>
+              </div>
+
+              <div className="overflow-hidden rounded-2xl border border-gray-100 bg-white p-2 shadow-sm dark:border-white/10 dark:bg-[#101a35] sm:p-4">
+                <ImageSlider images={images} />
+              </div>
+            </div>
+
+            {/* TÜM GÖRSELLER */}
+            <div>
+              <div className="mb-7 flex flex-wrap items-end justify-between gap-3">
+                <div>
+                  <span className="text-sm font-semibold uppercase tracking-wider text-teal-700 dark:text-teal-400">
+                    Fotoğraf koleksiyonu
+                  </span>
+
+                  <h2 className="mt-2 text-2xl font-bold text-[#102b3f] dark:text-white sm:text-3xl">
+                    Tüm Görseller
+                  </h2>
+                </div>
+
+                <span className="rounded-full bg-teal-50 px-4 py-2 text-sm font-semibold text-teal-700 dark:bg-teal-400/10 dark:text-teal-300">
+                  {images.length} Görsel
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+                {images.map((image, index) => (
+                  <div
+                    key={image._id || index}
+                    className="group relative overflow-hidden rounded-2xl bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl dark:bg-[#101a35] dark:shadow-black/20"
+                  >
+                    <div className="aspect-[4/5] overflow-hidden bg-gray-100 dark:bg-[#080f27]">
+                      <img
+                        loading="lazy"
+                        src={image.image}
+                        alt={`Galeri görseli ${index + 1}`}
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </div>
+
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#102b3f]/40 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                  </div>
+                ))}
+              </div>
+            </div>
+          </>
+        )}
+
+      </section>
+    </main>
   );
 }
 
 export default Galeri;
-
-
-{/*
-  <div className='w-full flex'>
-      
-      <div className='w-1/2  border flex flex-col items-center  space-y-2'>
-        
-        {category16_9.length > 0 ? (
-          category16_9.map((image, index) => (
-            <div key={index} className='w-full h-[352px] '>
-              <img
-                src={image.image}
-                alt=""
-                className='w-full h-full object-cover rounded-lg'
-              />
-            </div>
-          ))
-        ) : (
-          <p>No images in this category</p>
-        )}
-      </div>
-
-     
-      <div className='w-1/2  border flex flex-col items-center '>
-       
-        <div className='flex flex-wrap space-y-2'>
-        {category3_4.length > 0 ? (
-          category3_4.map((image, index) => (
-            <div key={index} className='w-[600px] h-[708px]    '>
-              <img
-                src={image.image}
-                alt=""
-                className='w-[600px] h-full object-cover rounded-lg'
-              />
-            </div>
-          ))
-        ) : (
-          <p>No images in this category</p>
-        )}
-        </div>
-      </div>
-
-      </div>
-  */}

@@ -1,128 +1,211 @@
 import React from 'react'
-import { FaReact, FaInstagram, FaLinkedin, FaWhatsapp, FaGithub } from 'react-icons/fa'
 import { Link } from 'react-router-dom'
+import {
+  FaInstagram,
+  FaLinkedin,
+  FaWhatsapp,
+  FaGithub,
+  FaArrowRight,
+  FaGraduationCap
+} from 'react-icons/fa'
+
 function Footer() {
+  // Kendi sosyal medya profil adreslerini buraya ekleyebilirsin.
+  const socialLinks = [
+    {
+      name: 'Instagram',
+      icon: <FaInstagram />,
+      url: 'https://www.instagram.com/',
+      color: 'hover:text-pink-400'
+    },
+    {
+      name: 'LinkedIn',
+      icon: <FaLinkedin />,
+      url: 'https://www.linkedin.com/',
+      color: 'hover:text-sky-400'
+    },
+    {
+      name: 'GitHub',
+      icon: <FaGithub />,
+      url: 'https://github.com/',
+      color: 'hover:text-purple-400'
+    },
+    {
+      name: 'WhatsApp',
+      icon: <FaWhatsapp />,
+      url: 'https://wa.me/',
+      color: 'hover:text-green-400'
+    }
+  ]
+
+  const informationLinks = [
+    { title: 'Hakkımda', path: '/hakkinda' },
+    { title: 'Akademik Çalışmalar', path: '/akademik' },
+    { title: 'Blog Yazıları', path: '/blog' },
+    { title: 'Galeri', path: '/galeri' }
+  ]
+
+  const serviceLinks = [
+    { title: 'Çalışma Alanları', path: '/calisma-alanlari' },
+    { title: 'Eğitim ve Sınav Süreci', path: '/calisma-alanlari' },
+    { title: 'Akademik Gelişim', path: '/calisma-alanlari' },
+    { title: 'İletişime Geçin', path: '/iletisim' }
+  ]
+
+  const careerLinks = [
+    { title: 'Eğitim Koçluğu', path: '/calisma-alanlari' },
+    { title: 'Psikolojik Danışmanlık', path: '/calisma-alanlari' },
+    { title: 'Sınav Süreci Desteği', path: '/calisma-alanlari' },
+    { title: 'Görüşme Talebi', path: '/iletisim' }
+  ]
+
+  const footerLinkClass =
+    'block py-2 text-sm text-slate-400 transition-all duration-300 hover:translate-x-1 hover:text-teal-400'
+
   return (
-    <div className='w-full    bottom-0 right-0 left-0 dark:shadow-none  border-red-500 
-           text-black flex flex-col  max-md:space-y-8 
-           justify-center text-center items-center 
-        dark:text-white  transition-colors duration-300 dark:z-50 flex-1'>
-      <div className='flex items-center justify-center flex-col w-full space-y-5 p-5
-       bg-transparent '>
-        <Link to="/">
-          <div className='flex items-center justify-center'>
-            <h1 className='border border-black   dark:border-white p-2 rounded-2xl text-xl md:text-3xl font-bold font-sans'>
-            Recep Can
-            </h1>
+    <footer className="w-full overflow-hidden bg-[#102b3f] text-white">
+
+      {/* ÜST İLETİŞİM ALANI */}
+      <div className="border-b border-white/10">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-5 py-12 text-center md:flex-row md:text-left">
+
+          <div>
+            <span className="text-sm font-semibold uppercase tracking-wider text-teal-400">
+              Birlikte ilerleyelim
+            </span>
+
+            <h2 className="mt-2 text-2xl font-bold sm:text-3xl">
+              Gelişim yolculuğunuzda yanınızdayım.
+            </h2>
+
+            <p className="mt-3 max-w-xl text-sm leading-7 text-slate-300">
+              Eğitim, akademik gelişim ve psikolojik danışmanlık
+              konularında benimle iletişime geçebilirsiniz.
+            </p>
           </div>
-        </Link>
-        <h2> Copyright©2024 Recep Can. All rights reserved.</h2>
-        <hr className='w-[90%] border-black  dark:border-sky-400 ' />
+
+          <Link
+            to="/iletisim"
+            className="group flex shrink-0 items-center gap-3 rounded-xl bg-teal-500 px-6 py-4 font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-teal-600 hover:shadow-lg hover:shadow-teal-500/20"
+          >
+            İletişime Geçin
+            <FaArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
+          </Link>
+
+        </div>
       </div>
 
-      <div className='w-full flex flex-wrap  2xl:w-[1536px] flex-row items-center justify-around p-4  border-black'>
+      {/* FOOTER BAĞLANTILARI */}
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-5 lg:gap-8">
 
-        <div className='py-8     flex-wrap flex flex-col items-center justify-center 
-    dark:text-white text-lg border-white'>
-          <h1 className='text-2xl font-bold font-inter'>Bilgi</h1>
-          <div className='dark:text-gray-400'>
-            <button className=' flex items-center justify-center  text-lg p-2   w-[300px] text-gray-500 hover:underline dark:hover:text-white     rounded-lg  hover:scale-110 transition-all '>
-             Lorem, ipsum dolor.
-            </button>
+        {/* MARKA ALANI */}
+        <div className="lg:col-span-2">
 
-            <button className='flex items-center justify-center  text-lg p-2  w-[300px] text-gray-500 hover:underline dark:hover:text-white    rounded-lg  hover:scale-110 transition-all'>
-            Lorem, ipsum dolor.
-            </button>
-            <button className='flex items-center justify-center  text-lg p-2  w-[300px]  text-gray-500 hover:underline dark:hover:text-white    rounded-lg  hover:scale-110 transition-all'>
-            Lorem, ipsum dolor.
-            </button>
-            <button className='flex items-center justify-center  text-lg p-2  w-[300px]  text-gray-500 hover:underline dark:hover:text-white    rounded-lg  hover:scale-110 transition-all'>
-            Lorem, ipsum dolor.
-            </button>
+          <Link to="/" className="inline-flex items-center gap-3">
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-teal-500/15 text-2xl text-teal-400">
+              <FaGraduationCap />
+            </div>
+
+            <div>
+              <h2 className="text-xl font-bold tracking-wide text-white">
+                Recep Can
+              </h2>
+              <p className="text-xs tracking-wider text-teal-400">
+                PSİKOLOJİK DANIŞMAN
+              </p>
+            </div>
+          </Link>
+
+          <p className="mt-6 max-w-sm text-sm leading-8 text-slate-400">
+            Eğitim ve gelişim yolculuğunda bireysel farklılıkları
+            önemseyen, hedef odaklı ve sürdürülebilir bir yaklaşım.
+          </p>
+
+          {/* SOSYAL MEDYA İKONLARI */}
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            {socialLinks.map((item) => (
+              <a
+                key={item.name}
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={item.name}
+                className={`flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-xl text-slate-300 transition-all duration-300 hover:-translate-y-1 hover:bg-white/10 ${item.color}`}
+              >
+                {item.icon}
+              </a>
+            ))}
           </div>
 
         </div>
 
-        <div className='py-8     flex-wrap flex flex-col items-center justify-center 
-dark:text-white text-lg border-white'>
-          <h1 className='text-2xl font-bold font-inter'>Hizmetler</h1>
-          <div className='dark:text-gray-400 '>
-            <button className=' flex items-center justify-center  text-lg p-2   w-[300px]  text-gray-500 hover:underline dark:hover:text-white    rounded-lg  hover:scale-110 transition-all '>
-            Lorem, ipsum dolor.
-            </button>
-            <button className='flex items-center justify-center  text-lg p-2  w-[300px]    text-gray-500 hover:underline dark:hover:text-white  rounded-lg  hover:scale-110 transition-all'>
-            Lorem, ipsum dolor.
-            </button>
-            <button className='flex items-center justify-center  text-lg p-2  w-[300px]  text-gray-500 hover:underline dark:hover:text-white   rounded-lg  hover:scale-110 transition-all'>
-            Lorem, ipsum dolor.
-            </button>
-            <button className='flex items-center justify-center  text-lg p-2  w-[300px]  text-gray-500 hover:underline dark:hover:text-white    rounded-lg  hover:scale-110 transition-all'>
-            Lorem, ipsum dolor.
-            </button>
-          </div>
+        {/* BİLGİ */}
+        <div>
+          <h3 className="mb-5 text-lg font-bold text-white">
+            Bilgi
+          </h3>
 
+          <div className="space-y-1">
+            {informationLinks.map((item) => (
+              <Link key={item.title} to={item.path} className={footerLinkClass}>
+                {item.title}
+              </Link>
+            ))}
+          </div>
         </div>
 
-        
+        {/* HİZMETLER */}
+        <div>
+          <h3 className="mb-5 text-lg font-bold text-white">
+            Çalışma Alanları
+          </h3>
 
-        <div className='py-8     flex-wrap flex flex-col items-center justify-center 
-    dark:text-white text-lg border-white'>
-          <h1 className='text-2xl font-bold font-inter'>Kariyer</h1>
-          <div className='dark:text-gray-400'>
-            <button className=' flex items-center justify-center  text-lg p-2   w-[300px] text-gray-500 hover:underline dark:hover:text-white     rounded-lg  hover:scale-110 transition-all '>
-             Lorem, ipsum dolor.
-            </button>
-
-            <button className='flex items-center justify-center  text-lg p-2  w-[300px] text-gray-500 hover:underline dark:hover:text-white    rounded-lg  hover:scale-110 transition-all'>
-            Lorem, ipsum dolor.
-            </button>
-            <button className='flex items-center justify-center  text-lg p-2  w-[300px]  text-gray-500 hover:underline dark:hover:text-white    rounded-lg  hover:scale-110 transition-all'>
-            Lorem, ipsum dolor.
-            </button>
-            <button className='flex items-center justify-center  text-lg p-2  w-[300px]  text-gray-500 hover:underline dark:hover:text-white    rounded-lg  hover:scale-110 transition-all'>
-            Lorem, ipsum dolor.
-            </button>
+          <div className="space-y-1">
+            {serviceLinks.map((item) => (
+              <Link key={item.title} to={item.path} className={footerLinkClass}>
+                {item.title}
+              </Link>
+            ))}
           </div>
-
         </div>
 
-        <div className='py-8     flex-wrap flex flex-col items-center justify-center 
-dark:text-white text-lg border-white'>
-          <h1 className='text-2xl font-bold font-inter'>Sosyal Medya</h1>
-          <div className='dark:text-gray-400 '>
-            <button className=' flex items-center justify-start pl-24 space-x-2   text-lg p-2 text-gray-500 hover:underline dark:hover:text-white  w-[300px]     rounded-lg  hover:scale-110 transition-all '>
-              <FaInstagram className='text-xl text-red-400' /> <h1>İnstagram</h1>
-            </button>
-            <button className='flex items-center justify-start pl-24 space-x-2   text-lg p-2  w-[300px]  text-gray-500 hover:underline dark:hover:text-white    rounded-lg  hover:scale-110 transition-all'>
-              <FaLinkedin className='text-xl text-sky-400' /><h1>Linkedin</h1>
-            </button>
-            <button className='flex items-center justify-start pl-24 space-x-2   text-lg p-2  w-[300px] text-gray-500 hover:underline dark:hover:text-white    rounded-lg  hover:scale-110 transition-all'>
-              <FaGithub className='text-xl text-purple-500' /><h1>Github</h1>
-            </button>
-            <button className='flex items-center justify-start pl-24 space-x-2   text-lg p-2  w-[300px]  text-gray-500 hover:underline dark:hover:text-white    rounded-lg  hover:scale-110 transition-all'>
-              <FaWhatsapp className='text-xl text-green-400' /><h1>Whatsapp</h1>
-            </button>
+        {/* DESTEK */}
+        <div>
+          <h3 className="mb-5 text-lg font-bold text-white">
+            Destek
+          </h3>
+
+          <div className="space-y-1">
+            {careerLinks.map((item) => (
+              <Link key={item.title} to={item.path} className={footerLinkClass}>
+                {item.title}
+              </Link>
+            ))}
           </div>
-
         </div>
-
-  
-
-
-       
-        
-
-               
-
-
-        
 
       </div>
 
-    </div>
+      {/* ALT BİLGİ */}
+      <div className="border-t border-white/10">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 py-6 text-center sm:flex-row">
+
+          <p className="text-xs text-slate-400 sm:text-sm">
+            © {new Date().getFullYear()} Recep Can. Tüm hakları saklıdır.
+          </p>
+
+          <Link
+            to="/"
+            className="text-sm font-medium text-slate-400 transition-colors hover:text-teal-400"
+          >
+            Ana Sayfaya Dön ↑
+          </Link>
+
+        </div>
+      </div>
+
+    </footer>
   )
 }
 
 export default Footer
-
-// grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4
