@@ -50,11 +50,11 @@ function Header() {
       name: "İletişim",
       to: "/iletisim",
     },
-    {
-      id: "panel",
-      name: "Panel",
-      to: "/panel",
-    },
+    // {
+    //   id: "panel",
+    //   name: "Panel",
+    //   to: "/panel",
+    // },
   ];
 
   const closeMobileMenu = () => {
