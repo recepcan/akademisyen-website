@@ -15,25 +15,25 @@ function Footer() {
     {
       name: 'Instagram',
       icon: <FaInstagram />,
-      url: 'https://www.instagram.com/',
+      url: 'https://www.instagram.com/recep.cn',
       color: 'hover:text-pink-400'
     },
     {
       name: 'LinkedIn',
       icon: <FaLinkedin />,
-      url: 'https://www.linkedin.com/',
+      url: 'www.linkedin.com/in/recep-can',
       color: 'hover:text-sky-400'
     },
     {
       name: 'GitHub',
       icon: <FaGithub />,
-      url: 'https://github.com/',
+      url: 'https://github.com/recepcan',
       color: 'hover:text-purple-400'
     },
     {
       name: 'WhatsApp',
       icon: <FaWhatsapp />,
-      url: 'https://wa.me/',
+      url: 'https://wa.me/recep.cn',
       color: 'hover:text-green-400'
     }
   ]
