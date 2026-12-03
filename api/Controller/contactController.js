@@ -44,7 +44,7 @@ export const sendMessage = async (req, res, next) => {
         </div>
       `,
     };
-
+console.log("Aktif Gmail hesabı:", process.env.GMAIL_USER);
     // E-posta gönderimi
     await transporter.sendMail(mailOptions);
 
