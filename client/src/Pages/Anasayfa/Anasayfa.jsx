@@ -76,25 +76,7 @@ function Anasayfa() {
      space-y-20 lg:space-y-40  md:py-20'>
       <ProfilCard />
 
-      <div
-         
-        className='transition-all w-full border  duration-1000 ease-out  max-w-full max-h-[400px]  max-lg:hidden  rounded-xl  relative'
-      >
-      <img src={text?.image} loading='lazy' alt="" className='w-full   max-h-[400px] rounded-xl'/>
-       <div className='w-[450px] p-5 dark:shadow-none shadow-lg
-        shadow-white h-full bg-black/20 backdrop-blur-lg text-white dark:bg-gray-900 
-         z-10 absolute left-24 top-0 flex flex-col justify-around items-center'>
-       <div
-       className="flex flex-col  text-center  w-full  leading-6 tracking-wider  post-content"
-        dangerouslySetInnerHTML={{ __html: text && text.content }}/>
-        <Link to="/hakkinda" className='p-3 w-1/2 flex items-center justify-center text-center  rounded-lg bg-sky-600 text-white font-bold '>
-        Devamını Oku</Link>
-
-       </div>
-
-
-
-      </div>
+      
 
       <div       
         className='max-w-full  rounded-xl  lg:hidden  w-full p-5 dark:shadow-none shadow-lg shadow-white h-full  z-10 dark:bg-gray-900  
@@ -124,3 +106,24 @@ function Anasayfa() {
 }
 
 export default Anasayfa;
+
+
+// <div
+         
+//         className='transition-all w-full border  duration-1000 ease-out  max-w-full max-h-[400px]  max-lg:hidden  rounded-xl  relative'
+//       >
+//       <img src={text?.image} loading='lazy' alt="" className='w-full   max-h-[400px] rounded-xl'/>
+//        <div className='w-[450px] p-5 dark:shadow-none shadow-lg
+//         shadow-white h-full bg-black/20 backdrop-blur-lg text-white dark:bg-gray-900 
+//          z-10 absolute left-24 top-0 flex flex-col justify-around items-center'>
+//        <div
+//        className="flex flex-col  text-center  w-full  leading-6 tracking-wider  post-content"
+//         dangerouslySetInnerHTML={{ __html: text && text.content }}/>
+//         <Link to="/hakkinda" className='p-3 w-1/2 flex items-center justify-center text-center  rounded-lg bg-sky-600 text-white font-bold '>
+//         Devamını Oku</Link>
+
+//        </div>
+
+
+
+//       </div>
