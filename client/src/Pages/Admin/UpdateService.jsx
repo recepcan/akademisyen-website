@@ -80,7 +80,7 @@ useEffect(() => {
 
       if (res.ok) {
        console.log(res)
-        navigate(`/admin?tab=services`);
+        navigate(`/calisma-alanlari`);
       }
     } catch (error) {
       toast.error('Something went wrong',error.message);

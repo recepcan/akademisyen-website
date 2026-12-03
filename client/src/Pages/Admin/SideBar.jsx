@@ -88,7 +88,11 @@ function SideBar({adminMenu}) {
       title: "contact",
       icon: <FaPhoneFlip />
     },
+    {
+      title: "profile",
+      icon: <GrTextWrap />
 
+    },
     
    
    

@@ -63,7 +63,7 @@ function UpdatePublication() {
       }
 
       toast.success('Publication updated successfully');
-      navigate(`/admin?tab=publications`);
+      navigate(`/akademik`);
     } catch (error) {
       toast.error('Güncelleme sırasında hata oluştu: ' + error.message);
     }

@@ -52,7 +52,7 @@ const navigate=useNavigate()
 
       if (res.ok) {
        console.log(res)
-       navigate(`/admin?tab=texts`);
+       navigate(`/panel?tab=home`);
       }
     } catch (error) {
       toast.error('Something went wrong',error.message);

@@ -33,7 +33,7 @@ function CreatePublication() {
       }
 
       toast.success('Publication created successfully');
-      navigate(`/admin?tab=publications`);
+      navigate(`/akademik`);
     } catch (error) {
       toast.error('Something went wrong: ' + error.message);
     }

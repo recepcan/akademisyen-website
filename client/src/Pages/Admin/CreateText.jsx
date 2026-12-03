@@ -31,7 +31,7 @@ function CreateText() {
 
       if (res.ok) {
         toast.success('create success')
-        navigate(`/admin?tab=texts`);
+        navigate(`/panel?tab=home`);
       }
     } catch (error) {
       toast.error(error.message, 'Something went wrong');

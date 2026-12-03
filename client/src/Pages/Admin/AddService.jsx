@@ -34,7 +34,7 @@ console.log(formData)
 
       if (res.ok) {
       
-        navigate(`/admin?tab=services`);
+        navigate(`/calisma-alanlari`);
       }
     } catch (error) {
       toast.error(error.message,'Something went wrong');

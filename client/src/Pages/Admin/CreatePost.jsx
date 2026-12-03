@@ -42,7 +42,7 @@ function CreatePost() {
       }
   
       if (res.ok) {
-        navigate(`/admin?tab=posts`);
+        navigate(`/blog`);
       }
     } catch (error) {
       toast.error(error.message, 'Something went wrong');

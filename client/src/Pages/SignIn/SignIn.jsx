@@ -1,5 +1,4 @@
 import React, { useState } from 'react'
-import { AiFillGoogleCircle } from 'react-icons/ai'
 import { Link, useNavigate } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
 import { signInFailure, signInStart, signInSuccess } from '../../redux/userAuthSlice'
@@ -18,7 +17,7 @@ function SignIn() {
   }
   const handleSubmit = async (e) => {
       e.preventDefault();
-      if (!email || !password) {
+      if (!formdata.email || !formdata.password) {
           return dispatch(signInFailure(toast.error('Lütfen bütün alanları doldurun')))
       }
 
@@ -37,6 +36,13 @@ function SignIn() {
           }
 
           if (res.ok) {
+              // Admin değilse girişi reddet
+              if (data.isAdmin !== true) {
+                  const message = 'Yetkiniz yok'
+                  dispatch(signInFailure(message))
+                  toast.error(message)
+                  return
+              }
 
               dispatch(signInSuccess(data))
               navigate('/panel')
@@ -51,98 +57,69 @@ function SignIn() {
 
   }
 
+  const inputClass = 'mt-1 w-full rounded-lg border border-gray-300 dark:dark:bg-[#030620]  bg-white p-3 font-normal text-gray-900 outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-200'
+
   return (
+      <div className='flex min-h-screen w-full items-center  justify-center dark:dark:bg-[#030620]  px-4 py-10 font-inter'>
+          <div className='w-full max-w-md rounded-2xl dark:border-2 border bg-white dark:dark:bg-[#030620]  p-6 shadow-xl sm:p-8'>
 
-      <div className='w-full p-10 space-x-5 min-h-screen font-inter  
-      flex md:flex-row flex-col items-center justify-center'>
-
-
-          <div className="md:w-1/3 w-full  md:h-[600px] p-3 md:p-10  
-          flex  flex-col items-center justify-center ">
-              <div className='flex  items-center justify-start'>
-                  <h1 className='bg-gradient-to-br from-green-300 via-teal-500 to-green-900 
-                   text-white p-5 rounded-2xl text-3xl font-bold font-inter'>
-                 Recep Can
-                 </h1>
+              <div className='mb-6 text-center'>
+                  <h1 className='inline-block rounded-2xl bg-gradient-to-br from-green-300 via-teal-500 to-green-900 px-6 py-3 text-2xl font-bold text-white'>
+                      Recep Can
+                  </h1>
+                  <p className='mt-4 text-sm text-gray-600'>
+                      Bu sayfaya yalnızca site sahibi erişebilir.
+                  </p>
               </div>
-              <h2 className='p-5  text-lg font-bold font-inter'>
-              Bu sayfaya yalnızca site sahibi erişebilir.
-               </h2>
-               <Oauth />
 
-                <form onSubmit={handleSubmit} className='flex  flex-col h-full   md:justify-evenly
-               w-full md:w-2/3 gap-5  shadow-gray-400 p-5 rounded-lg  ' >
-    <div className='space-y-3'>
+              <Oauth />
 
-                      <div className='text-sm font-bold'>
-                          your email
-                          <input id='email' onChange={handleChange} 
-                          className='p-3 bg-transparent  border-2 rounded-lg  outline-none w-full'
-                           type="email" 
-                           placeholder='email' />
-                      </div>
+              <div className='my-6 flex items-center gap-3 text-xs text-gray-500'>
+                  <span className='h-px flex-1 bg-gray-200' />
+                  veya e-posta ile
+                  <span className='h-px flex-1 bg-gray-200' />
+              </div>
 
-                      <div 
-                      className='text-sm font-bold'>
-                          your password
-                          <input 
-                          id='password' 
-                          onChange={handleChange} 
-                          className='p-3  border-2 bg-transparent rounded-lg  outline-none w-full'
-                           type="password" 
-                           placeholder='password' />
-                      </div>
-                  </div>
-                  <button 
-                  type='submit' 
-                  disabled={loading} 
-                  className='bg-gradient-to-br hover:bg-gradient-to-tr font-bold
-                   from-green-300 via-teal-500 to-green-900 w-full p-5 rounded-lg  text-white hover:bg-sky-500 transition-all'>
-                      {loading ? '...' : 'SignIn '}
+              <form onSubmit={handleSubmit} className='flex flex-col gap-4'>
+                  <label htmlFor='email' className='text-sm font-semibold text-gray-700'>
+                      E-posta
+                      <input
+                          id='email'
+                          type='email'
+                          autoComplete='email'
+                          placeholder='ornek@mail.com'
+                          onChange={handleChange}
+                          className={inputClass}
+                      />
+                  </label>
+
+                  <label htmlFor='password' className='text-sm font-semibold text-gray-700'>
+                      Şifre
+                      <input
+                          id='password'
+                          type='password'
+                          autoComplete='current-password'
+                          placeholder='••••••••'
+                          onChange={handleChange}
+                          className={inputClass}
+                      />
+                  </label>
+
+                  <Link to='/forgot-password' className='self-end text-sm text-teal-700 hover:underline'>
+                      Şifremi unuttum
+                  </Link>
+
+                  <button
+                      type='submit'
+                      disabled={loading}
+                      className='w-full rounded-lg bg-gradient-to-br from-teal-600 to-green-900 p-3 font-bold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60'
+                  >
+                      {loading ? 'Giriş yapılıyor...' : 'Giriş Yap'}
                   </button>
-
-                   <Link to='/forgot-password' className='text-blue-600 text-sm'>Forgot Password</Link>
- </form>
+              </form>
           </div>
-
       </div>
   )
 }
 
 export default SignIn
-
-{/* 
-    <form onSubmit={handleSubmit} className='flex  flex-col h-full   md:justify-evenly
-               w-full md:w-2/3 gap-5  shadow-gray-400 p-5 rounded-lg  ' >
-    <div className='space-y-3'>
-
-                      <div className='text-sm font-bold'>
-                          your email
-                          <input id='email' onChange={handleChange} 
-                          className='p-3 bg-transparent  border-2 rounded-lg  outline-none w-full'
-                           type="email" 
-                           placeholder='email' />
-                      </div>
-
-                      <div 
-                      className='text-sm font-bold'>
-                          your password
-                          <input 
-                          id='password' 
-                          onChange={handleChange} 
-                          className='p-3  border-2 bg-transparent rounded-lg  outline-none w-full'
-                           type="password" 
-                           placeholder='password' />
-                      </div>
-                  </div>
-                  <button 
-                  type='submit' 
-                  disabled={loading} 
-                  className='bg-gradient-to-br hover:bg-gradient-to-tr font-bold
-                   from-green-300 via-teal-500 to-green-900 w-full p-5 rounded-lg  text-white hover:bg-sky-500 transition-all'>
-                      {loading ? '...' : 'SignIn '}
-                  </button>
-
-                   <Link to='/forgot-password' className='text-blue-600 text-sm'>Forgot Password</Link>
- </form>
-    */}
