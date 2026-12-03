@@ -1,160 +1,170 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { Link, NavLink, useLocation } from 'react-router-dom'
-import { setadminMenu, signoutSuccess } from '../../redux/userAuthSlice';
+import { Link, useLocation } from 'react-router-dom';
+import { signoutSuccess } from '../../redux/userAuthSlice';
+import { toggleTheme } from '../../redux/headerEventsSlice';
 import { toast } from 'react-toastify';
-import { AiFillLeftCircle, AiOutlineMenu } from 'react-icons/ai';
-import { TiHome } from "react-icons/ti";
-import { FcAbout } from "react-icons/fc";
-import { MdContentPaste, MdCreateNewFolder, MdHomeRepairService } from "react-icons/md";
-import { PiPhoneDisconnectThin } from "react-icons/pi";
-import { IoCloseSharp, IoDocumentText, IoDocumentTextSharp } from "react-icons/io5";
-import { FaImages, FaPhoneFlip, FaPlus } from 'react-icons/fa6';
-import { FaInfoCircle, FaMoon, FaSignOutAlt } from 'react-icons/fa';
-import { BiSolidSun } from 'react-icons/bi';
-import {toggleTheme} from '../../redux/headerEventsSlice'
-import { BsPersonCircle } from "react-icons/bs";
-import { GrTextWrap } from "react-icons/gr";
 
-function SideBar({adminMenu}) {
+import { TiHome } from 'react-icons/ti';
+import {
+  FaInfoCircle,
+  FaMoon,
+  FaSignOutAlt,
+  FaPhoneAlt,
+  FaImages,
+  FaBriefcase,
+  FaNewspaper,
+  FaUserCircle,
+  FaSun,
+} from 'react-icons/fa';
+
+function SideBar({ adminMenu }) {
   const location = useLocation();
   const dispatch = useDispatch();
-  const { currentUser } = useSelector((state) => state.user);
+
   const { theme } = useSelector((state) => state.header);
+  const { currentUser } = useSelector((state) => state.user);
+
   const [tab, setTab] = useState('home');
-  
-   const handleSignout = async () => {
+
+  useEffect(() => {
+    const urlParams = new URLSearchParams(location.search);
+    const tabFromUrl = urlParams.get('tab');
+
+    setTab(tabFromUrl || 'home');
+  }, [location.search]);
+
+  const handleSignout = async () => {
     try {
       const res = await fetch('/api/auth/sign-out', {
         method: 'POST',
       });
+
       const data = await res.json();
+
       if (!res.ok) {
-        toast.error(data.message);
+        toast.error(data.message || 'Oturum kapatılamadı.');
       } else {
         dispatch(signoutSuccess());
+        toast.success('Oturumunuz kapatıldı.');
       }
     } catch (error) {
-      toast.error(error)
+      toast.error(error.message);
     }
   };
-  console.log(tab)
-  useEffect(() => {
-    const urlParams = new URLSearchParams(location.search);
-    const tabFromUrl = urlParams.get('tab');
-    if (tabFromUrl) {
-      setTab(tabFromUrl);
-      // console.log(tabFromUrl)
-    }
-  }, [location.search]);
-
-
 
   const tabs = [
     {
-      title: "home",
-      icon: <TiHome />
+      title: 'home',
+      label: 'Ana Sayfa',
+      icon: <TiHome />,
     },
     {
-      title: "about",
-      icon: <FaInfoCircle />
-
+      title: 'about',
+      label: 'Hakkımda',
+      icon: <FaInfoCircle />,
     },
     {
-      title:"publications",
-      icon:<IoDocumentTextSharp />
-    }
-    ,
-    {
-      title: "services",
-      icon: <MdHomeRepairService />
-
+      title: 'publications',
+      label: 'Akademik',
+      icon: <FaNewspaper />,
     },
     {
-      title: "posts",
-      icon: <MdCreateNewFolder />
-    },
-    // {
-    //   title: "texts",
-    //   icon: <GrTextWrap />
-
-    // },
-    {
-      title:"galeri",
-      icon:<FaImages />
-
+      title: 'services',
+      label: 'Çalışma Alanları',
+      icon: <FaBriefcase />,
     },
     {
-      title: "contact",
-      icon: <FaPhoneFlip />
+      title: 'posts',
+      label: 'Blog',
+      icon: <FaNewspaper />,
     },
     {
-      title: "profile",
-      icon: <GrTextWrap />
-
+      title: 'galeri',
+      label: 'Galeri',
+      icon: <FaImages />,
     },
-    
-   
-   
-
+    {
+      title: 'contact',
+      label: 'İletişim',
+      icon: <FaPhoneAlt />,
+    },
+    {
+      title: 'profile',
+      label: 'Profil',
+      icon: <FaUserCircle />,
+    },
   ];
 
-
-
-  // console.log(currentUser.isAdmin)
   return (
-    <div className='w-full h-16 sm:px-5 px-2   border-y border-gray-500 transition-all duration-300  flex justify-between space-x-2 dark:shadow-none'>
+    <div className="w-full border-b border-slate-200 bg-white shadow-sm transition-colors duration-300 dark:border-white/10 dark:bg-[#101a35]">
 
-    {/* Navbar Sol Tarafı */}
-    <div className='flex space-x-1 items-center relative'>
-      {tabs.map((item, index) => (
-        <div 
-          key={index} 
-          className="relative"
-        >
-          <Link
-            className={`${tab === item.title ? 'dark:text-white bg-sky-700 dark:bg-sky-500 text-white font-extrabold' : ''}
-              h-12 border border-gray-500 rounded-lg p-2 space-x-2 shadow-sm md:hover:bg-sky-900 md:hover:text-white
-              flex items-center justify-start text-lg font-extrabold`}
-            to={item.to? `/${item.to}` : `/panel?tab=${item.title}`}
-          >
-            <div className={`text-xl `}>{item.icon}</div>
-            <h1 className={`max-lg:hidden text-sm`}>{item.title}</h1>
-          </Link>
+      <div className="mx-auto flex min-h-[76px] max-w-[1600px] items-center gap-3 px-3 sm:px-5 lg:px-7">
 
-          {/* Dropdown Menü */}
-          {item.submenu && openDropdown === item.title && (
-            <div className="absolute left-0 max-sm:hidden top-full  z-40 bg-white dark:bg-gray-800 border rounded-lg shadow-lg w-48">
-              {item.submenu.map((subItem, subIndex) => (
+        {/* Sol Taraf - Sekmeler */}
+        <div className="flex min-w-0 flex-1 items-center overflow-x-auto py-3 scrollbar-hide">
+          <nav className="flex min-w-max items-center gap-2">
+
+            {tabs.map((item) => {
+              const isActive = tab === item.title && location.pathname === '/panel';
+
+              return (
                 <Link
-                  key={subIndex}
-                  to={subItem.link}
-                  className="block px-4 py-3 rounded-lg text-gray-700 dark:text-white hover:bg-gray-200 dark:hover:bg-gray-700"
+                  key={item.title}
+                  to={`/panel?tab=${item.title}`}
+                  className={`group relative flex shrink-0 items-center gap-2 rounded-xl border px-3 py-2.5 text-sm font-semibold transition-all duration-300 sm:px-4 ${
+                    isActive
+                      ? 'border-teal-500 bg-gradient-to-r from-teal-500 to-cyan-600 text-white shadow-md shadow-teal-500/20'
+                      : 'border-slate-200 bg-slate-50 text-slate-600 hover:border-teal-300 hover:bg-teal-50 hover:text-teal-700 dark:border-white/10 dark:bg-[#030620] dark:text-slate-300 dark:hover:border-teal-500/40 dark:hover:bg-teal-500/10 dark:hover:text-teal-400'
+                  }`}
                 >
-                  {subItem.title}
+                  <span className="text-lg">
+                    {item.icon}
+                  </span>
+
+                  <span className="hidden whitespace-nowrap sm:inline">
+                    {item.label}
+                  </span>
+
+                  {isActive && (
+                    <span className="absolute -bottom-3 left-1/2 h-1 w-5 -translate-x-1/2 rounded-t-full bg-teal-500 sm:hidden" />
+                  )}
                 </Link>
-              ))}
-            </div>
-          )}
+              );
+            })}
+
+          </nav>
         </div>
-      ))}
-    </div>
 
-    {/* Navbar Sağ Tarafı */}
-    <div className="flex-1 flex flex-row justify-end   items-center ">
-    
-  
-    {location.pathname === '/panel' &&
-        <button 
-        onClick={handleSignout} 
-        className='hover:bg-red-600 h-12 border font-semibold p-2 rounded-lg border-gray-500'>
-          <FaSignOutAlt />
-        </button>
-      }
-      
-    </div>
+        {/* Sağ Taraf - Tema ve Oturum */}
+        <div className="flex shrink-0 items-center gap-2 border-l border-slate-200 pl-3 dark:border-white/10">
 
-  </div>
-  )
+          {/* Tema Değiştir */}
+          <button
+            type="button"
+            onClick={() => dispatch(toggleTheme())}
+            title={theme === 'light' ? 'Karanlık Mod' : 'Aydınlık Mod'}
+            className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-lg text-slate-600 transition-all duration-300 hover:border-teal-300 hover:bg-teal-50 hover:text-teal-600 dark:border-white/10 dark:bg-[#030620] dark:text-slate-300 dark:hover:border-teal-500/40 dark:hover:text-teal-400"
+          >
+            {theme === 'light' ? <FaMoon /> : <FaSun />}
+          </button>
+
+          {/* Oturumu Kapat */}
+          {location.pathname === '/panel' && currentUser && (
+            <button
+              type="button"
+              onClick={handleSignout}
+              title="Oturumu Kapat"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-red-200 bg-red-50 text-lg text-red-500 transition-all duration-300 hover:border-red-400 hover:bg-red-500 hover:text-white dark:border-red-500/20 dark:bg-red-500/10 dark:text-red-400 dark:hover:bg-red-500 dark:hover:text-white"
+            >
+              <FaSignOutAlt />
+            </button>
+          )}
+
+        </div>
+      </div>
+    </div>
+  );
 }
-export default SideBar
+
+export default SideBar;
