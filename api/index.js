@@ -65,8 +65,7 @@ app.use('/api', (req, res) => {
 
 // Production ortamında frontend dosyalarını sun
 if (process.env.NODE_ENV === 'production') {
-  const distPath = path.join(__dirname, 'client', 'dist');
-
+const distPath = path.resolve(__dirname, '..', 'client', 'dist');
   app.use(express.static(distPath));
 
   app.use((req, res, next) => {
