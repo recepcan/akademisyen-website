@@ -12,7 +12,8 @@ import {
   FaGraduationCap,
   FaImages,
   FaComments,
-  FaPlus
+  FaPlus,
+  FaInbox
 } from 'react-icons/fa';
 
 import AdminPostsComponent from './AdminPostsComponent';
@@ -25,6 +26,7 @@ import AdminGaleriComponent from './AdminGaleriComponent';
 import AdminHomeComponent from './AdminHomeComponent';
 import AdminContactComponent from './AdminContactComponent';
 import AdminAboutComponent from './AdminAboutComponent';
+import AdminMessagesComponent from './AdminMessagesComponent';
 import Dialog from '../../Components/Dialog';
 
 function AdminPage() {
@@ -58,6 +60,11 @@ function AdminPage() {
       title: 'İletişim Yönetimi',
       description: 'İletişim sayfanızdaki içerikleri yönetin.',
       icon: <FaEnvelope />
+    },
+    messages: {
+      title: 'Gelen Mesajlar',
+      description: 'İletişim formundan gönderilen mesajları görüntüleyin ve yönetin.',
+      icon: <FaInbox />
     },
     services: {
       title: 'Çalışma Alanları',
@@ -124,7 +131,7 @@ function AdminPage() {
   const action = actionButtons[tab];
 
   return (
-    <div className="min-h-screen flex-1 overflow-x-hidden bg-[#f7f9f8] text-[#102b3f] transition-colors duration-300 dark:bg-[#030620] dark:text-white">
+    <div className="min-h-screen flex-1 overflow-x-hidden bg-[#F7F8F5] text-[#344054] transition-colors duration-300 dark:bg-[#101C2B] dark:text-white">
 
       {/* SIDEBAR */}
       <div className="relative z-40 w-full">
@@ -136,25 +143,23 @@ function AdminPage() {
 
         {/* SAYFA BAŞLIĞI */}
         <div className="mx-auto mb-6 max-w-7xl">
+          <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-lg shadow-slate-200/30 dark:border-white/10 dark:bg-[#1B2B3D] dark:shadow-none">
 
-          <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-lg shadow-slate-200/30 dark:border-white/10 dark:bg-[#101a35] dark:shadow-none">
-
-            <div className="h-1.5 bg-gradient-to-r from-teal-500 via-cyan-500 to-blue-500" />
+            <div className="h-1.5 bg-gradient-to-r from-[#17324D] via-[#246B75] to-[#8FAF9D]" />
 
             <div className="flex flex-col gap-5 p-5 sm:p-7 md:flex-row md:items-center md:justify-between lg:p-8">
 
               <div className="flex items-center gap-4">
-
-                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-teal-50 text-2xl text-teal-600 dark:bg-teal-400/10 dark:text-teal-400 sm:h-16 sm:w-16 sm:text-3xl">
+                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#246B75]/10 text-2xl text-[#246B75] dark:bg-[#65B8B0]/10 dark:text-[#65B8B0] sm:h-16 sm:w-16 sm:text-3xl">
                   {currentTab.icon}
                 </div>
 
                 <div>
-                  <span className="text-xs font-bold uppercase tracking-[0.18em] text-teal-600 dark:text-teal-400">
+                  <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#246B75] dark:text-[#65B8B0]">
                     Yönetim Paneli
                   </span>
 
-                  <h1 className="mt-1 text-xl font-extrabold text-[#102b3f] dark:text-white sm:text-2xl lg:text-3xl">
+                  <h1 className="mt-1 text-xl font-extrabold text-[#17324D] dark:text-[#F1F5F9] sm:text-2xl lg:text-3xl">
                     {currentTab.title}
                   </h1>
 
@@ -162,14 +167,13 @@ function AdminPage() {
                     {currentTab.description}
                   </p>
                 </div>
-
               </div>
 
               {/* EKLEME BUTONU */}
               {action && (
                 <Link
                   to={action.path}
-                  className="flex w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-teal-600 to-cyan-600 px-5 py-3.5 text-sm font-bold text-white shadow-md shadow-teal-600/20 transition-all duration-300 hover:-translate-y-0.5 hover:from-teal-700 hover:to-cyan-700 hover:shadow-lg md:w-auto"
+                  className="flex w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-[#246B75] px-5 py-3.5 text-sm font-bold text-white shadow-md shadow-[#246B75]/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#17324D] hover:shadow-lg md:w-auto"
                 >
                   <FaPlus />
                   {action.label}
@@ -178,7 +182,6 @@ function AdminPage() {
 
             </div>
           </div>
-
         </div>
 
         {/* AKTİF SEKME İÇERİĞİ */}
@@ -187,6 +190,8 @@ function AdminPage() {
           {tab === 'about' && <AdminAboutComponent />}
 
           {tab === 'contact' && <AdminContactComponent />}
+
+          {tab === 'messages' && <AdminMessagesComponent />}
 
           {(tab === 'home' || tab === '') && <AdminHomeComponent />}
 
@@ -205,7 +210,6 @@ function AdminPage() {
           {tab === 'dialog' && <Dialog />}
 
         </div>
-
       </main>
     </div>
   );

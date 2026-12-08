@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import {
   FaMoon,
@@ -16,24 +15,19 @@ function Header() {
 
   const Links = [
     {
-      id: "Anasayfa",
+      id: "anasayfa",
       name: "Anasayfa",
       to: "/",
     },
     {
       id: "hakkinda",
-      name: "Hakkında",
+      name: "Hakkımda",
       to: "/hakkinda",
     },
     {
-      id: "akademik",
-      name: "Akademik",
-      to: "/akademik",
-    },
-    {
-      id: "calismaAlanlari",
-      name: "Çalışma Alanları",
-      to: "/calisma-alanlari",
+      id: "egitimKoclugu",
+      name: "Eğitim Koçluğu",
+      to: "/egitim-koclugu",
     },
     {
       id: "blog",
@@ -41,20 +35,10 @@ function Header() {
       to: "/blog",
     },
     {
-      id: "galeri",
-      name: "Galeri",
-      to: "/galeri",
-    },
-    {
       id: "iletisim",
       name: "İletişim",
       to: "/iletisim",
     },
-    // {
-    //   id: "panel",
-    //   name: "Panel",
-    //   to: "/panel",
-    // },
   ];
 
   const closeMobileMenu = () => {
@@ -62,15 +46,15 @@ function Header() {
   };
 
   const navLinkClass = ({ isActive }) =>
-    `relative rounded-lg px-3 py-2 text-sm font-semibold transition-all duration-300
+    `relative rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-300
     ${
       isActive
-        ? "bg-teal-50 text-teal-700 dark:bg-teal-400/10 dark:text-teal-300"
-        : "text-gray-600 hover:bg-gray-100 hover:text-[#102b3f] dark:text-gray-300 dark:hover:bg-white/5 dark:hover:text-teal-300"
+        ? "bg-[#8FAF9D]/20 text-[#246B75] dark:bg-[#65B8B0]/15 dark:text-[#65B8B0]"
+        : "text-[#344054] hover:bg-[#F7F8F5] hover:text-[#246B75] dark:text-[#CBD5E1] dark:hover:bg-white/5 dark:hover:text-[#65B8B0]"
     }`;
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-gray-100 bg-white/95 shadow-sm backdrop-blur-xl transition-colors duration-300 dark:border-white/10 dark:bg-[#030620]/95">
+    <header className="sticky top-0 z-50 w-full border-b border-[#EDEAE1] bg-white/95 shadow-sm backdrop-blur-xl transition-colors duration-300 dark:border-white/10 dark:bg-[#101C2B]/95">
 
       {/* Ana Header */}
       <div className="mx-auto flex min-h-[82px] max-w-7xl items-center justify-between gap-5 px-5 sm:px-8">
@@ -79,19 +63,19 @@ function Header() {
         <Link
           to="/"
           onClick={closeMobileMenu}
-          className="group flex shrink-0 items-center gap-2"
+          className="group flex shrink-0 items-center gap-3"
         >
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#102b3f] text-xl text-teal-300 shadow-md shadow-[#102b3f]/20 transition-all duration-300 group-hover:-translate-y-1 group-hover:bg-teal-700 dark:bg-teal-500/10 dark:shadow-none">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#17324D] text-xl text-[#B8D0C0] shadow-md shadow-[#17324D]/15 transition-all duration-300 group-hover:-translate-y-1 group-hover:bg-[#246B75] dark:bg-[#246B75]/20 dark:shadow-none">
             <FaGraduationCap />
           </div>
 
           <div className="flex flex-col">
-            <span className="text-xl font-extrabold leading-tight tracking-tight text-[#102b3f] dark:text-white sm:text-2xl">
-              Recep <span className="text-teal-600 dark:text-teal-400">Can</span>
+            <span className="text-xl font-extrabold leading-tight tracking-tight text-[#17324D] dark:text-white sm:text-2xl">
+              Recep <span className="text-[#246B75] dark:text-[#65B8B0]">Can</span>
             </span>
 
-            <span className="mt-1 text-[9px] font-semibold uppercase tracking-[2px] text-gray-400 sm:text-[10px]">
-              Psikolojik Danışman
+            <span className="mt-1 text-[9px] font-semibold uppercase tracking-[2px] text-[#8A96A3] sm:text-[10px]">
+              Eğitim Koçluğu
             </span>
           </div>
         </Link>
@@ -114,12 +98,12 @@ function Header() {
         {/* Sağ Alan */}
         <div className="flex shrink-0 items-center gap-3">
 
-          {/* Online Görüşme */}
+          {/* Bilgi Al */}
           <Link
             to="/iletisim"
-            className="group hidden items-center gap-2 rounded-xl bg-[#102b3f] px-5 py-3 text-sm font-bold text-white shadow-md shadow-[#102b3f]/10 transition-all duration-300 hover:-translate-y-0.5 hover:bg-teal-700 hover:shadow-lg sm:flex dark:bg-teal-600 dark:hover:bg-teal-500"
+            className="group hidden items-center gap-2 rounded-xl bg-[#17324D] px-5 py-3 text-sm font-bold text-white shadow-md shadow-[#17324D]/10 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#246B75] hover:shadow-lg sm:flex dark:bg-[#246B75] dark:hover:bg-[#2D818B]"
           >
-            Online Görüşme
+            Bilgi Al
             <FaChevronRight className="text-xs transition-transform duration-300 group-hover:translate-x-1" />
           </Link>
 
@@ -129,7 +113,7 @@ function Header() {
             onClick={() => dispatch(toggleTheme())}
             aria-label={theme === "light" ? "Koyu temaya geç" : "Açık temaya geç"}
             title={theme === "light" ? "Koyu tema" : "Açık tema"}
-            className="flex h-11 w-11 items-center justify-center rounded-xl border border-gray-200 bg-gray-50 text-lg text-[#102b3f] transition-all duration-300 hover:border-teal-300 hover:bg-teal-50 hover:text-teal-700 dark:border-white/10 dark:bg-white/5 dark:text-yellow-400 dark:hover:border-teal-400/30 dark:hover:bg-teal-400/10"
+            className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#EDEAE1] bg-[#F7F8F5] text-lg text-[#17324D] transition-all duration-300 hover:border-[#8FAF9D] hover:bg-[#8FAF9D]/15 hover:text-[#246B75] dark:border-white/10 dark:bg-white/5 dark:text-yellow-400 dark:hover:border-[#65B8B0]/30 dark:hover:bg-[#65B8B0]/10"
           >
             {theme === "light" ? <FaMoon /> : <FaSun />}
           </button>
@@ -140,7 +124,7 @@ function Header() {
             onClick={() => dispatch(toggleMenu())}
             aria-label={menu ? "Menüyü kapat" : "Menüyü aç"}
             aria-expanded={!!menu}
-            className="flex h-11 w-11 items-center justify-center rounded-xl border border-gray-200 bg-gray-50 text-xl text-[#102b3f] transition-all duration-300 hover:border-teal-300 hover:text-teal-700 xl:hidden dark:border-white/10 dark:bg-white/5 dark:text-white dark:hover:text-teal-300"
+            className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#EDEAE1] bg-[#F7F8F5] text-xl text-[#17324D] transition-all duration-300 hover:border-[#8FAF9D] hover:text-[#246B75] xl:hidden dark:border-white/10 dark:bg-white/5 dark:text-white dark:hover:text-[#65B8B0]"
           >
             {menu ? <AiOutlineClose /> : <AiOutlineMenu />}
           </button>
@@ -150,7 +134,7 @@ function Header() {
 
       {/* Mobil Navigasyon */}
       <div
-        className={`overflow-hidden border-t border-gray-100 bg-white transition-all duration-300 xl:hidden dark:border-white/10 dark:bg-[#030620] ${
+        className={`overflow-hidden border-t border-[#EDEAE1] bg-white transition-all duration-300 xl:hidden dark:border-white/10 dark:bg-[#101C2B] ${
           menu
             ? "max-h-[650px] opacity-100"
             : "max-h-0 border-t-0 opacity-0"
@@ -167,8 +151,8 @@ function Header() {
               className={({ isActive }) =>
                 `flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold transition-all duration-200 ${
                   isActive
-                    ? "bg-teal-50 text-teal-700 dark:bg-teal-400/10 dark:text-teal-300"
-                    : "text-gray-600 hover:bg-gray-50 hover:text-[#102b3f] dark:text-gray-300 dark:hover:bg-white/5 dark:hover:text-teal-300"
+                    ? "bg-[#8FAF9D]/20 text-[#246B75] dark:bg-[#65B8B0]/15 dark:text-[#65B8B0]"
+                    : "text-[#344054] hover:bg-[#F7F8F5] hover:text-[#246B75] dark:text-[#CBD5E1] dark:hover:bg-white/5 dark:hover:text-[#65B8B0]"
                 }`
               }
             >
@@ -180,9 +164,9 @@ function Header() {
           <Link
             to="/iletisim"
             onClick={closeMobileMenu}
-            className="mt-3 flex items-center justify-center gap-2 rounded-xl bg-[#102b3f] px-5 py-3.5 text-sm font-bold text-white transition-all duration-300 hover:bg-teal-700 dark:bg-teal-600 dark:hover:bg-teal-500"
+            className="mt-3 flex items-center justify-center gap-2 rounded-xl bg-[#17324D] px-5 py-3.5 text-sm font-bold text-white transition-all duration-300 hover:bg-[#246B75] dark:bg-[#246B75] dark:hover:bg-[#2D818B]"
           >
-            Online Görüşme
+            Bilgi Al
             <FaChevronRight className="text-xs" />
           </Link>
         </nav>

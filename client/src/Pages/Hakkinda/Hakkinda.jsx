@@ -1,6 +1,5 @@
 import React, { useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
-import { Link } from "react-router-dom";
 import { fetchTextById } from "../../redux/textsSlice";
 import Loading from "../../Components/Loading";
 
@@ -14,32 +13,31 @@ function Hakkinda() {
   const textId = "6b09f584e44e97c9431148b6";
 
   useEffect(() => {
-    if (textId) {
-      dispatch(fetchTextById(textId));
-    }
-  }, [dispatch, textId]);
+    dispatch(fetchTextById(textId));
+  }, [dispatch]);
 
   if (textByIdLoading) return <Loading />;
 
   if (textByIdError) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#f7f8f6] px-5 text-center text-red-600 transition-colors duration-300 dark:bg-[#030620] dark:text-red-400">
+      <div className="flex min-h-screen items-center justify-center bg-[#F7F8F5] px-5 text-center text-red-600 transition-colors duration-300 dark:bg-[#101C2B] dark:text-red-400">
         İçerik yüklenirken bir hata oluştu: {textByIdError}
       </div>
     );
   }
 
   return (
-    <main className="min-h-screen bg-[#f7f8f6] text-slate-800 transition-colors duration-300 dark:bg-[#030620] dark:text-slate-100">
+    <main className="min-h-screen bg-[#F7F8F5] text-[#344054] transition-colors duration-300 dark:bg-[#101C2B] dark:text-[#CBD5E1]">
 
       {/* ÜST BAŞLIK */}
-      <section className="relative overflow-hidden bg-[#102b3f] py-16 text-white md:py-20">
+      <section className="relative overflow-hidden bg-[#17324D] py-16 text-white md:py-20">
 
-        <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-teal-400/10 blur-3xl" />
+        <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#8FAF9D]/15 blur-3xl" />
+        <div className="absolute -bottom-32 -left-20 h-72 w-72 rounded-full bg-[#246B75]/20 blur-3xl" />
 
         <div className="relative mx-auto max-w-7xl px-5 text-center">
 
-          <span className="text-sm font-bold uppercase tracking-[0.2em] text-teal-300">
+          <span className="text-sm font-bold uppercase tracking-[0.2em] text-[#8FAF9D]">
             Beni Tanıyın
           </span>
 
@@ -48,11 +46,11 @@ function Hakkinda() {
           </h1>
 
           <p className="mx-auto mt-5 max-w-2xl leading-8 text-slate-300">
-            Eğitim ve kişisel gelişim yolculuğunuzda size eşlik etmek,
-            hedeflerinize ulaşmanız için birlikte ilerlemek istiyorum.
+            Eğitim yolculuğunuzda hedeflerinizi belirlemek, potansiyelinizi
+            keşfetmek ve daha planlı ilerlemek için birlikte çalışalım.
           </p>
 
-          <div className="mx-auto mt-7 h-1 w-16 rounded-full bg-teal-400" />
+          <div className="mx-auto mt-7 h-1 w-16 rounded-full bg-[#8FAF9D]" />
 
         </div>
       </section>
@@ -65,80 +63,75 @@ function Hakkinda() {
           {/* SOL PROFİL ALANI */}
           <div className="lg:sticky lg:top-24">
 
-            <div className="overflow-hidden rounded-3xl border border-slate-100 bg-white p-5 shadow-sm transition-colors duration-300 dark:border-white/10 dark:bg-[#101a35]">
+            <div className="overflow-hidden rounded-3xl border border-[#EDEAE1] bg-white p-5 shadow-sm transition-colors duration-300 dark:border-white/10 dark:bg-[#1B2B3D]">
 
-              <div className="relative overflow-hidden rounded-2xl bg-[#eaf1ef] dark:bg-[#080f27]">
+              {/* PROFİL GÖRSELİ */}
+              <div className="relative flex justify-center overflow-hidden rounded-2xl bg-[#F7F8F5] py-7 dark:bg-[#101C2B]">
 
-                {textById?.image ? (
-                  <img
-                    src={textById.image}
-                    alt="Psikolojik danışman"
-                    loading="lazy"
-                    className="aspect-[4/5] w-full object-cover"
-                  />
-                ) : (
-                  <div className="flex aspect-[4/5] items-center justify-center text-slate-500 dark:text-slate-400">
-                    Görsel bulunamadı
-                  </div>
-                )}
+                <div className="absolute h-64 w-64 rounded-full bg-[#8FAF9D]/20 blur-3xl" />
 
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#102b3f]/90 to-transparent p-6 pt-16">
+                <div className="relative h-[330px] w-[250px] overflow-hidden rounded-[48%] border-[6px] border-white shadow-lg dark:border-[#1B2B3D] sm:h-[370px] sm:w-[280px]">
 
-                  <span className="text-sm font-semibold uppercase tracking-wider text-teal-300">
-                    Psikolojik Danışman
-                  </span>
-
-                  <h2 className="mt-2 text-xl font-bold text-white">
-                    Eğitim ve Gelişim Yolculuğu
-                  </h2>
+                  {textById?.image ? (
+                    <img
+                      src={textById.image}
+                      alt="Eğitim koçluğu profil fotoğrafı"
+                      loading="lazy"
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center px-5 text-center text-sm text-slate-500 dark:text-slate-400">
+                      Görsel bulunamadı
+                    </div>
+                  )}
 
                 </div>
 
               </div>
 
-              <div className="p-3 pt-5">
+              {/* PROFİL BİLGİSİ */}
+              <div className="px-3 pb-3 pt-6 text-center">
 
-                <p className="text-center text-sm leading-7 text-slate-600 dark:text-slate-300">
+                <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#246B75] dark:text-[#65B8B0]">
+                  Eğitim Koçluğu
+                </span>
+
+                <h2 className="mt-3 text-xl font-bold leading-snug text-[#17324D] dark:text-white">
+                  Eğitim ve Gelişim Yolculuğu
+                </h2>
+
+                <p className="mt-3 text-sm leading-7 text-[#344054] dark:text-[#CBD5E1]">
                   Her bireyin öğrenme ve gelişim yolculuğu kendine özgüdür.
                   Bu yolculukta doğru hedefler ve sürdürülebilir adımlar
                   önemlidir.
                 </p>
 
-                <Link
-                  to="/iletisim"
-                  className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-[#102b3f] px-6 py-4 font-semibold text-white transition duration-300 hover:bg-teal-700"
-                >
-                  İletişime Geç
-                  <span>→</span>
-                </Link>
-
               </div>
             </div>
-
           </div>
 
           {/* SAĞ METİN ALANI */}
           <div className="min-w-0">
 
-            <div className="rounded-3xl border border-slate-100 bg-white p-6 shadow-sm transition-colors duration-300 dark:border-white/10 dark:bg-[#101a35] md:p-10 lg:p-12">
+            <div className="rounded-3xl border border-[#EDEAE1] bg-white p-6 shadow-sm transition-colors duration-300 dark:border-white/10 dark:bg-[#1B2B3D] md:p-10 lg:p-12">
 
               <div className="mb-8">
 
-                <span className="text-sm font-bold uppercase tracking-[0.2em] text-teal-700 dark:text-teal-400">
+                <span className="text-sm font-bold uppercase tracking-[0.2em] text-[#246B75] dark:text-[#65B8B0]">
                   Kişisel Tanıtım
                 </span>
 
-                <h2 className="mt-3 text-2xl font-bold text-[#102b3f] dark:text-white md:text-3xl">
+                <h2 className="mt-3 text-2xl font-bold text-[#17324D] dark:text-white md:text-3xl">
                   Eğitim ve gelişim yolculuğum
                 </h2>
 
-                <div className="mt-5 h-1 w-16 rounded-full bg-teal-500" />
+                <div className="mt-5 h-1 w-16 rounded-full bg-[#8FAF9D]" />
 
               </div>
 
               {textById?.content ? (
                 <div
-                  className="post-content min-w-0 leading-8 text-slate-600 dark:text-slate-300"
+                  className="post-content min-w-0 break-words leading-8 text-[#344054] dark:text-[#CBD5E1]"
                   dangerouslySetInnerHTML={{
                     __html: textById.content,
                   }}
@@ -152,14 +145,16 @@ function Hakkinda() {
             </div>
 
             {/* ALT MESAJ */}
-            <div className="mt-7 rounded-2xl border border-teal-200/60 bg-[#eaf1ef] p-6 text-center transition-colors duration-300 dark:border-teal-400/20 dark:bg-[#101a35] md:p-8">
+            <div className="mt-7 rounded-2xl border border-[#8FAF9D]/40 bg-[#EDEAE1] p-6 text-center transition-colors duration-300 dark:border-[#65B8B0]/20 dark:bg-[#1B2B3D] md:p-8">
 
-              <p className="text-lg font-semibold text-[#102b3f] dark:text-white">
+              <p className="text-lg font-semibold text-[#17324D] dark:text-white">
                 Başarıya giden yolda
-                <span className="text-teal-700 dark:text-teal-400"> birlikte ilerleyelim.</span>
+                <span className="text-[#246B75] dark:text-[#65B8B0]">
+                  {" "}birlikte ilerleyelim.
+                </span>
               </p>
 
-              <p className="mt-2 text-sm leading-7 text-slate-600 dark:text-slate-400">
+              <p className="mt-2 text-sm leading-7 text-[#344054] dark:text-[#CBD5E1]">
                 Hedeflerini belirle, kendine güven ve ilk adımını at.
               </p>
 
@@ -169,7 +164,6 @@ function Hakkinda() {
 
         </div>
       </section>
-
     </main>
   );
 }

@@ -30,6 +30,7 @@ import UpdateService from '../Pages/Admin/UpdateService'
 import AddImage from '../Pages/Admin/AddImage'
 import Uploadimage from '../Components/Uploadimage'
 import Loading from '../Components/Loading'
+import ServiceDetail from "../Pages/CalismaAlanlari/ServiceDetail"; 
 function Layout() {
   const Anasayfa = lazy(() => import("../Pages/Anasayfa/Anasayfa"));
   const Hakkinda = lazy(() => import('../Pages/Hakkinda/Hakkinda'));
@@ -55,11 +56,15 @@ function Layout() {
           <Route path='/giris-yap' element={<SignIn />} />
           <Route path='/kayit-ol' element={<SignUp />} />
           <Route path='/hakkinda' element={<Hakkinda />} />
-          <Route path='/calisma-alanlari' element={<CalismaAlanlari />} />
+          <Route path='/egitim-koclugu' element={<CalismaAlanlari />} />
+          <Route
+  path="/egitim-koclugu/:serviceId"
+  element={<ServiceDetail />}
+/>
           <Route path='/blog' element={<Blog />} />
           <Route path='/Akademik' element={<Akademik />} />
           <Route path='/iletisim' element={<Iletisim />} />
-          <Route path='/galeri' element={<Galeri />} />
+         {/* <Route path='/galeri' element={<Galeri />} /> */}
 
           <Route path='/post/:postSlug' element={<PostPage />} />
 
