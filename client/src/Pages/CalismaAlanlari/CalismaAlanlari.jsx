@@ -416,7 +416,7 @@ function CalismaAlanlari() {
 
                   <div className="mt-5 border-t border-slate-100 pt-4 dark:border-white/10">
                     <Link
-                      to={`/calisma-alanlari/${service._id}`}
+                      to={`/egitim-koclugu/${service._id}`}
                       className="flex items-center justify-between text-sm font-semibold text-[#246B75] dark:text-[#65B8B0]"
                     >
                       <span>İçeriği İncele</span>

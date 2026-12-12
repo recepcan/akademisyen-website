@@ -14,7 +14,6 @@ const postSchema = new mongoose.Schema(
       type: String,
       required: true,
     },
-
     title: {
       type: String,
       required: true,
@@ -22,8 +21,12 @@ const postSchema = new mongoose.Schema(
     },
     image: {
       type: String,
-      default:null
-        },
+      default: null,
+    },
+    imagePublicId: {
+      type: String,
+      default: null,
+    },
     category: {
       type: String,
       default: 'uncategorized',
@@ -40,6 +43,3 @@ const postSchema = new mongoose.Schema(
 const Post = mongoose.model('Post', postSchema);
 
 export default Post;
-
-// 'https://www.hostinger.com/tutorials/wp-content/uploads/sites/2/2021/09/how-to-write-a-blog-post.png',
-   

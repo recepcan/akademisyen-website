@@ -75,7 +75,7 @@ function Header() {
             </span>
 
             <span className="mt-1 text-[9px] font-semibold uppercase tracking-[2px] text-[#8A96A3] sm:text-[10px]">
-              Eğitim Koçluğu
+              Eğitim Koçu
             </span>
           </div>
         </Link>

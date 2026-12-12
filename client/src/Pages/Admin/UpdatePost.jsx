@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Button, Spinner } from 'flowbite-react';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
+import { invalidatePostsCache } from '../../redux/postsSlice';
 import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -19,9 +20,12 @@ function UpdatePost() {
   const { postId } = useParams();
   const { currentUser } = useSelector((state) => state.user);
 
+  const dispatch = useDispatch();
+
   const [formData, setFormData] = useState({
     title: '',
     image: '',
+    imagePublicId: '',
     content: '',
   });
 
@@ -48,7 +52,10 @@ function UpdatePost() {
           return;
         }
 
-        setFormData(data.posts[0]);
+        setFormData({
+          ...data.posts[0],
+          imagePublicId: data.posts[0].imagePublicId || '',
+        });
       } catch (error) {
         toast.error(error.message || 'Bir hata oluştu.');
       } finally {
@@ -61,6 +68,8 @@ function UpdatePost() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    if (updating) return;
 
     if (!formData.title.trim()) {
       toast.error('Lütfen başlık alanını doldurun.');
@@ -97,6 +106,9 @@ function UpdatePost() {
         toast.error(data.message || 'Blog yazısı güncellenemedi.');
         return;
       }
+
+      // Blog yazılarının Redux önbelleğini temizle.
+      dispatch(invalidatePostsCache());
 
       toast.success('Blog yazısı başarıyla güncellendi.');
       navigate(`/post/${data.slug}`);
@@ -205,10 +217,11 @@ function UpdatePost() {
               <div className="rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50/70 p-4 transition hover:border-teal-400 dark:border-white/10 dark:bg-[#030620]/50 dark:hover:border-teal-500">
                 <ImageUploader
                   value={formData.image}
-                  onUpload={(url) =>
+                  onUpload={(url, publicId) =>
                     setFormData((prev) => ({
                       ...prev,
                       image: url,
+                      imagePublicId: publicId,
                     }))
                   }
                   folder="posts"

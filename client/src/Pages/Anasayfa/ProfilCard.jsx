@@ -80,7 +80,7 @@ function ProfilCard() {
 
           <span className="inline-flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#8FAF9D] md:justify-start sm:text-sm">
             <span className="h-2 w-2 shrink-0 rounded-full bg-[#8FAF9D]" />
-            Eğitim Koçluğu
+            Eğitim Koçu
           </span>
 
           <h2 className="mt-3 text-2xl font-bold leading-snug text-white sm:text-3xl">

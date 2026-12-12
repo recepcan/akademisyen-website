@@ -4,7 +4,11 @@ import 'react-quill/dist/quill.snow.css';
 import { Button } from 'flowbite-react';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
+import { useDispatch } from 'react-redux';
 import ImageUploader from '../../Components/ImageUploader';
+import {
+  invalidatePostsCache
+} from '../../redux/postsSlice';
 import {
   FaNewspaper,
   FaArrowLeft,
@@ -18,6 +22,7 @@ function CreatePost() {
   const [formData, setFormData] = useState({
     title: '',
     image: '',
+    imagePublicId: '',
     explanation: '',
     content: ''
   });
@@ -25,9 +30,12 @@ function CreatePost() {
   const [loading, setLoading] = useState(false);
 
   const navigate = useNavigate();
+  const dispatch = useDispatch();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    if (loading) return;
 
     setLoading(true);
 
@@ -43,9 +51,12 @@ function CreatePost() {
       const data = await res.json();
 
       if (!res.ok) {
-        toast.error(data.message);
+        toast.error(data.message || 'Blog yazısı oluşturulamadı.');
         return;
       }
+
+      // Yeni yazı oluşturulduğu için blog önbelleğini temizle.
+      dispatch(invalidatePostsCache());
 
       toast.success('Blog yazısı başarıyla oluşturuldu.');
       navigate('/blog');
@@ -149,10 +160,11 @@ function CreatePost() {
 
                   <ImageUploader
                     value={formData.image}
-                    onUpload={(url) =>
+                    onUpload={(url, publicId) =>
                       setFormData((prev) => ({
                         ...prev,
-                        image: url
+                        image: url,
+                        imagePublicId: publicId
                       }))
                     }
                     folder="posts"

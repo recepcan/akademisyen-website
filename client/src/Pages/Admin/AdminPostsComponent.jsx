@@ -12,9 +12,11 @@ import {
   FaRegImage
 } from 'react-icons/fa';
 import { MdDelete } from 'react-icons/md';
-import { fetchPosts } from '../../redux/postsSlice';
+import {
+  fetchPosts,
+  invalidatePostsCache
+} from '../../redux/postsSlice';
 import Loading from '../../Components/Loading';
-import { getStorage, ref, deleteObject } from 'firebase/storage';
 
 export default function DashPosts() {
   const { currentUser } = useSelector((state) => state.user);
@@ -23,7 +25,6 @@ export default function DashPosts() {
   const [showModal, setShowModal] = useState(false);
   const [postToDelete, setPostToDelete] = useState(null);
   const [deleting, setDeleting] = useState(false);
-  const [showMore, setShowMore] = useState(true);
 
   const dispatch = useDispatch();
 
@@ -34,49 +35,10 @@ export default function DashPosts() {
   }, [dispatch]);
 
   useEffect(() => {
-    if (!loading && posts.length < 6) {
-      setShowMore(false);
-    }
-  }, [posts.length, loading]);
-
-  useEffect(() => {
     if (error) {
       toast.error(error);
     }
   }, [error]);
-
-  const getFileNameFromUrl = (url) => {
-    const decodedUrl = decodeURIComponent(url);
-    const startIndex = decodedUrl.indexOf('/o/') + 3;
-    const endIndex = decodedUrl.indexOf('?');
-
-    if (startIndex < 3) {
-      throw new Error('Görsel adresi çözümlenemedi.');
-    }
-
-    return decodedUrl.substring(
-      startIndex,
-      endIndex === -1 ? undefined : endIndex
-    );
-  };
-
-  const handleDeleteImage = async (imageUrl) => {
-    if (!imageUrl) return;
-
-    try {
-      const fileName = getFileNameFromUrl(imageUrl);
-      const storage = getStorage();
-      const imageRef = ref(storage, fileName);
-
-      await deleteObject(imageRef);
-
-      return true;
-    } catch (error) {
-      console.error('Firebase görsel silme hatası:', error);
-      toast.error('Yazı silindi ancak görsel depolamadan silinemedi.');
-      return false;
-    }
-  };
 
   const handleDeletePost = async () => {
     if (!postToDelete || !currentUser?._id) {
@@ -97,17 +59,25 @@ export default function DashPosts() {
       const result = await res.json();
 
       if (!res.ok) {
-        toast.error(result.message);
+        toast.error(result.message || 'Blog yazısı silinemedi.');
         return;
       }
 
-      await handleDeleteImage(postToDelete.image);
-
-      toast.success('Blog yazısı başarıyla silindi.');
+      if (postToDelete.image && result.imageDeleted === false) {
+        toast.warning(
+          'Blog yazısı silindi ancak Cloudinary görseli silinemedi. Cloudinary hesabınızı kontrol edin.'
+        );
+      } else {
+        toast.success('Blog yazısı başarıyla silindi.');
+      }
 
       setShowModal(false);
       setPostToDelete(null);
 
+      // Silinen yazının eski verilerinin önbellekten gelmesini engelle.
+      dispatch(invalidatePostsCache());
+
+      // Güncel blog listesini sunucudan yeniden getir.
       dispatch(fetchPosts());
 
     } catch (error) {
