@@ -34,7 +34,7 @@ function ToggleMenu() {
     {
       id: 'egitimKoclugu',
       name: 'Eğitim Koçluğu',
-      to: '/calisma-alanlari',
+      to: '/egitim-koclugu',
       icon: <FaGraduationCap />,
     },
     {
