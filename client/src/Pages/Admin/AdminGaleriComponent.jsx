@@ -14,11 +14,6 @@ import {
   HiOutlineExclamationCircle
 } from 'react-icons/hi';
 import { AiFillCloseCircle } from 'react-icons/ai';
-import {
-  getStorage,
-  ref,
-  deleteObject
-} from 'firebase/storage';
 
 function AdminGaleriComponent() {
   const { currentUser } = useSelector((state) => state.user);
@@ -42,37 +37,6 @@ function AdminGaleriComponent() {
 
   const images = data?.images || [];
 
-  const getFileNameFromUrl = (url) => {
-    const decodedUrl = decodeURIComponent(url);
-    const startIndex = decodedUrl.indexOf('/o/') + 3;
-    const endIndex = decodedUrl.indexOf('?');
-
-    if (startIndex < 3) {
-      throw new Error('Görsel adresi çözümlenemedi.');
-    }
-
-    return decodedUrl.substring(
-      startIndex,
-      endIndex === -1 ? undefined : endIndex
-    );
-  };
-
-  const handleDeleteImageFirebase = async (imageUrl) => {
-    try {
-      const fileName = getFileNameFromUrl(imageUrl);
-      const storage = getStorage();
-      const imageRef = ref(storage, fileName);
-
-      await deleteObject(imageRef);
-
-      return true;
-    } catch (error) {
-      console.error('Firebase silme hatası:', error);
-      toast.error('Görsel veritabanından silindi ancak depolamadan silinemedi.');
-      return false;
-    }
-  };
-
   const handleDeleteImage = async () => {
     if (!imageToDelete || !currentUser?._id) {
       toast.error('Silme işlemi gerçekleştirilemedi.');
@@ -92,11 +56,9 @@ function AdminGaleriComponent() {
       const result = await res.json();
 
       if (!res.ok) {
-        toast.error(result.message);
+        toast.error(result.message || 'Görsel silinemedi.');
         return;
       }
-
-      await handleDeleteImageFirebase(imageToDelete.image);
 
       toast.success('Görsel başarıyla silindi.');
 
@@ -104,7 +66,6 @@ function AdminGaleriComponent() {
       setImageToDelete(null);
 
       dispatch(fetchImages());
-
     } catch (error) {
       toast.error('Görsel silinirken bir hata oluştu.');
     } finally {

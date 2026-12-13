@@ -1,30 +1,32 @@
 import mongoose from 'mongoose';
 
 const galeriSchema = new mongoose.Schema(
-  { userId: {
-    type: String,
-    required: true,
-  },
+  {
+    userId: {
+      type: String,
+      required: true,
+    },
     title: {
       type: String,
-      default:''
+      default: '',
     },
     image: {
       type: String,
-      default:null,
-      required:true
-        },
+      default: null,
+      required: true,
+    },
+    imagePublicId: {
+      type: String,
+      default: null,
+    },
     category: {
       type: String,
       default: '3/4',
-    }
+    },
   },
   { timestamps: true }
 );
 
-const Image = mongoose.model('Image', galeriSchema);
+const Image = mongoose.models.Image || mongoose.model('Image', galeriSchema);
 
 export default Image;
-
-// 'https://www.hostinger.com/tutorials/wp-content/uploads/sites/2/2021/09/how-to-write-a-blog-post.png',
-   

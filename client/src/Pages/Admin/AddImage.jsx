@@ -9,7 +9,8 @@ function AddImage() {
   const [formData, setFormData] = useState({
     title: '',
     image: '',
-    category: '3/4'
+    imagePublicId: '',
+    category: '3/4',
   });
 
   const navigate = useNavigate();
@@ -159,8 +160,12 @@ function AddImage() {
               <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50/70 p-3 transition-colors dark:border-white/10 dark:bg-[#030620]/50 sm:p-5">
                 <ImageUploader
                   value={formData.image}
-                  onUpload={(url) =>
-                    setFormData((prev) => ({ ...prev, image: url }))
+                  onUpload={(url, publicId) =>
+                    setFormData((prev) => ({
+                      ...prev,
+                      image: url,
+                      imagePublicId: publicId || '',
+                    }))
                   }
                   folder="galeri"
                 />
