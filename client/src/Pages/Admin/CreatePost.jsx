@@ -226,7 +226,7 @@ function CreatePost() {
                         content: value
                       }))
                     }
-                    className="min-h-[300px] bg-white text-[#102b3f] dark:bg-[#030620] dark:text-white"
+                    className="min-h-[300px] bg-slate-50 text-[#102b3f] dark:bg-[#030620] dark:text-white"
                   />
 
                 </div>
